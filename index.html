@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Travel Budget Planner</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f3f6fb;
+    color: #263445;
+}
+
+header {
+    background: #153b50;
+    color: white;
+    padding: 22px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+header h1 {
+    font-size: 25px;
+}
+
+header p {
+    color: #c8dce7;
+    margin-top: 5px;
+}
+
+.container {
+    width: 90%;
+    max-width: 1150px;
+    margin: 30px auto;
+}
+
+.welcome {
+    margin-bottom: 22px;
+}
+
+.welcome h2 {
+    font-size: 26px;
+    margin-bottom: 8px;
+}
+
+.summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.summary-card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #0000000d;
+}
+
+.summary-card h3 {
+    font-size: 14px;
+    color: #718096;
+    margin-bottom: 12px;
+}
+
+.summary-card p {
+    font-size: 25px;
+    font-weight: bold;
+    color: #167d78;
+}
+
+.panel {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 12px #0000000d;
+}
+
+.panel h2 {
+    margin-bottom: 20px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #ccd5df;
+    border-radius: 7px;
+    font-size: 14px;
+}
+
+input:focus, select:focus {
+    outline: 2px solid #73aaa9;
+    border-color: #167d78;
+}
+
+.full {
+    grid-column: 1 / -1;
+}
+
+.btn {
+    border: none;
+    padding: 11px 17px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 14px;
+    margin-top: 12px;
+    font-weight: bold;
+}
+
+.primary {
+    background: #167d78;
+    color: white;
+}
+
+.secondary {
+    background: #e8eff3;
+    color: #263445;
+}
+
+.danger {
+    background: #ffe6e6;
+    color: #b42318;
+}
+
+.trip-tools {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.trip-tools input {
+    flex: 1;
+    min-width: 180px;
+}
+
+.trip-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.trip-card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    border-top: 4px solid #167d78;
+    box-shadow: 0 3px 12px #0000000d;
+    min-width: 0;
+}
+
+.trip-card h3 {
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.trip-card p {
+    margin: 9px 0;
+    color: #596779;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.trip-card strong {
+    color: #263445;
+}
+
+.trip-actions {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+    margin-top: 15px;
+}
+
+.trip-actions button {
+    margin-top: 0;
+    padding: 9px 12px;
+}
+
+.progress {
+    background: #e4e9ee;
+    height: 9px;
+    border-radius: 10px;
+    margin-top: 10px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    background: #167d78;
+    height: 100%;
+}
+
+.expense-section {
+    background: #f5f8fa;
+    padding: 13px;
+    margin-top: 15px;
+    border-radius: 8px;
+}
+
+.expense-section h4 {
+    margin-bottom: 10px;
+}
+
+.expense-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 7px 0;
+    border-bottom: 1px solid #dce4ea;
+    font-size: 13px;
+}
+
+.expense-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 12px;
+}
+
+.expense-form input, .expense-form select {
+    flex: 1;
+    min-width: 90px;
+}
+
+.empty {
+    text-align: center;
+    padding: 35px;
+    color: #718096;
+    grid-column: 1 / -1;
+}
+
+footer {
+    background: #153b50;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+}
+
+@media(max-width: 700px) {
+    .summary, .trip-list {
+        grid-template-columns: 1fr;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .full {
+        grid-column: auto;
+    }
+
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .container {
+        width: 94%;
+    }
+
+    .panel {
+        padding: 17px;
+    }
+}
+
+@media print {
+    header, footer, .trip-tools, .trip-actions,
+    .expense-form, .form-panel, .no-print {
+        display: none !important;
+    }
+
+    body {
+        background: white;
+    }
+
+    .container {
+        width: 100%;
+        margin: 0;
+    }
+
+    .trip-list {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .trip-card, .panel {
+        box-shadow: none;
+        border: 1px solid #ccc;
+        break-inside: avoid;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div>
+        <h1>✈ Travel Budget Planner</h1>
+        <p>Plan your trips. Manage your expenses. Travel smarter.</p>
+    </div>
+    <button class="btn secondary" onclick="window.print()">
+        🖨 Print Plans
+    </button>
+</header>
+
+<div class="container">
+
+    <section class="welcome">
+        <h2>My Travel Dashboard 🌍</h2>
+        <p>Organize your trips and keep track of your travel budget.</p>
+    </section>
+
+    <section class="summary">
+        <div class="summary-card">
+            <h3>Total Trips</h3>
+            <p id="totalTrips">0</p>
+        </div>
+
+        <div class="summary-card">
+            <h3>Total Budget</h3>
+            <p id="totalBudget">₹0</p>
+        </div>
+
+        <div class="summary-card">
+            <h3>Total Expenses</h3>
+            <p id="totalExpenses">₹0</p>
+        </div>
+    </section>
+
+    <section class="panel form-panel">
+        <h2 id="formTitle">➕ Create a New Trip</h2>
+
+        <form id="tripForm">
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Trip Name</label>
+                    <input type="text" id="tripName"
+                    placeholder="Example: Summer Vacation" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Destination</label>
+                    <input type="text" id="destination"
+                    placeholder="Enter destination" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Start Date</label>
+                    <input type="date" id="startDate" required>
+                </div>
+
+                <div class="form-group">
+                    <label>End Date</label>
+                    <input type="date" id="endDate" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Departure Time</label>
+                    <input type="time" id="tripTime" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Total Budget (₹)</label>
+                    <input type="number" id="budget"
+                    min="1" placeholder="Enter budget" required>
+                </div>
+
+                <div class="form-group full">
+                    <label>Travel Description</label>
+                    <textarea id="description"
+                    rows="3" placeholder="Write your travel plans..."></textarea>
+                </div>
+
+            </div>
+
+            <button type="submit" class="btn primary" id="submitBtn">
+                Save Trip
+            </button>
+
+            <button type="button" class="btn secondary"
+            id="cancelEdit" hidden onclick="resetForm()">
+                Cancel Edit
+            </button>
+        </form>
+    </section>
+
+    <section class="panel">
+        <h2>🗺 My Travel Plans</h2>
+
+        <div class="trip-tools no-print">
+            <input type="search" id="search"
+            placeholder="Search by trip or destination...">
+
+            <select id="filter">
+                <option value="all">All Trips</option>
+                <option value="favourite">Favourites</option>
+            </select>
+
+            <select id="sort">
+                <option value="newest">Newest First</option>
+                <option value="oldest">Oldest First</option>
+                <option value="budget">Highest Budget</option>
+            </select>
+        </div>
+
+        <div class="trip-list" id="tripList">
+            <div class="empty">No trips added yet. Create your first trip!</div>
+        </div>
+    </section>
+
+</div>
+
+<footer>
+    <p>Travel Budget Planner | Plan Better, Travel Smarter ✈</p>
+    <p>Designed using HTML, CSS and JavaScript</p>
+</footer>
+</body>
+</html>
